@@ -1,2 +1,2 @@
 # Fintrack
-Projeto de verão pessoal
+Projeto de verão - Sistema de gestão financeira pessoal
