@@ -1,0 +1,72 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* 2. Variáveis de cor para facilitar ajustes depois */
+:root {
+  --bg: #232323;
+  --surface: #2d2d2d;
+  --text: #f5f5f5;
+  --muted: #a0a0a0;
+  --accent: #3cba75;
+  --danger: #e05252;
+}
+
+/* 3. Estilo geral da página */
+body {
+  font-family:
+    system-ui,
+    -apple-system,
+    sans-serif;
+  background-color: #232323;
+  color: var(--text);
+  line-height: 1.5;
+  padding: 24px;
+}
+
+header,
+main {
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+header {
+  margin-bottom: 24px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.card {
+  background-color: #0a0707;
+  padding: 20px;
+  border-radius: 8px;
+  gap: 15px;
+}
+
+h1 {
+  font-size: 70px;
+  font-weight: bold;
+}
+span {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.saldo{
+  color: #3cba75;
+}
+
+.receita{
+  color: aqua;
+}
+
+.despesa{
+  color: #e05252;
+}
