@@ -1,5 +1,5 @@
 
-* {
+*{
   margin: 0;
   padding: 0;
   box-sizing: border-box;
@@ -69,4 +69,65 @@ span {
 
 .despesa{
   color: #e05252;
+}
+
+.nova-transacao{
+  margin-top: 24px;
+  background-color: var(--surface);
+  padding: 20px;
+  border-radius: 8px  ;
+}
+
+.nova-transacao h2{
+  margin-bottom: 16px;
+}
+
+form{
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr auto;
+  gap: 10px;
+  align-items: end;
+}
+
+.campo{
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+input, select{
+  padding: 10px;
+  border-radius: 6px;
+}
+
+button{
+padding: 10px;
+border-radius: 6px;
+background-color: var(--accent);
+cursor: pointer;
+border: none;
+font-weight: bold;
+
+}
+
+.transacoes{
+    margin-top: 24px;
+    background-color: var(--surface);
+    padding: 20px;
+    border-radius: 8px;
+}
+
+.transacoes h2{
+  margin-bottom: 16px;
+}
+
+table{
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td{
+  text-align: left;
+  padding: 12px;
+  border-bottom: 1px solid #444;
 }
