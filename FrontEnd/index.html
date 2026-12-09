@@ -1,32 +1,87 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FinTrack - Main</title>
-    <link rel="stylesheet" href="style.css">
-    <script src="script.js"></script>
-</head>
-<body>
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FinTrack</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>FinTrack</h1>
+    </header>
     <main>
-    <h1>FinTrack</h1>
+      <section class="cards">
+        <div class="card">
+          <p>Saldo Atual: <span class="saldo">R$ 2.500</span></p>
+        </div>
 
-    <p class="subTitle">Seu controle financeiro pessoal</p>
+        <div class="card">
+          <p>Receitas: <span class="receita">R$ 4.000</span> </p>
+        </div>
 
-    <div class="cards">
         <div class="card">
-            <p>Saldo Atual</p>
-            <h2>R$ 2.500</h2>
+          <p>Despesas: <span class="despesa">R$ 1.500</span> </p>
         </div>
-        <div class="card">
-            <p>Receiras</p>
-            <h2>R$ 4.000</h2>
-        </div>
-        <div class="card">
-            <p>Despesas</p>
-            <h2>R$ 1.500</h2>
-        </div>
-    </div>
+      </section>
+
+      <section class="nova-transacao">
+        <h2>Nova Transação</h2>
+        <form>
+          <div class="campo">
+          <label for="descricao">Descrição</label>
+          <input type="text" id="descricao" placeholder="EX: Salário,Aluguel.." required>
+          </div>
+          
+          <div class="campo">
+            <label for="valor">Valor</label>
+            <input type="number" id="valor" step="0.01" placeholder="0,00" required>
+          </div>
+
+          <div class="campo">
+            <label for="tipo">Tipo</label>
+            <select id="tipo">
+              <option value="receita">Receita</option>
+              <option value="despesa">Despesa</option>
+            </select>
+          </div>
+          
+          <button type="submit">Adicionar transação</button>
+        </form>
+      </section>
+
+      <section class="transacoes">
+        <h2>Últimas Transações</h2>
+
+        <table>
+          <thead>
+            <tr>
+              <td>Descrição</td>
+              <td>Tipo</td>
+              <td>Valor</td>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Salário</td>
+              <td>Receita</td>
+              <td class="receita"> + R$ 4.000</td>
+            </tr>
+
+            <tr>
+              <td>Aluguel</td>
+              <td>Despesa</td>
+              <td class="despesa"> - R$ 1.200</td>
+            </tr>
+
+            <tr>
+              <td>Mercado</td>
+              <td>Despesa</td>
+              <td class="despesa"> - R$ 300</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
     </main>
-</body>
+  </body>
 </html>
