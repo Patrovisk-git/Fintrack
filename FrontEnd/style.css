@@ -1,0 +1,34 @@
+*{
+    font-family: sans-serif;
+    margin: 0;
+}
+body{
+    background-color: #ececec;
+}
+h1{
+    color: #16834c;
+    margin-block: 20px;
+}
+
+main{
+    margin: 1%;
+}
+
+.subTitle{
+    color: rgb(128, 128, 128);
+    margin-block-end: 10px;
+}
+
+.card{
+    width: 150px;
+    background-color: #ffffff;
+    box-sizing: border-box;
+    padding: 10px;
+    border-radius: 5px;
+}
+.cards{
+    max-width: 25%;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+}
