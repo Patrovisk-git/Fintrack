@@ -4,8 +4,7 @@ const tbody = document.querySelector("tbody")
 const cardSaldo = document.querySelector(".card .saldo")
 const cardReceita = document.querySelector(".card .receita")
 const cardDespesa = document.querySelector(".card .despesa")
-let transacoes =  []
-
+let transacoes = JSON.parse(localStorage.getItem("transacoes")) || []
 
 
 form.addEventListener("submit", function (event){ // Escutar o clique no botão de enviar
@@ -17,6 +16,7 @@ form.addEventListener("submit", function (event){ // Escutar o clique no botão 
   console.log(descricao, valor, tipo);
   const novaTransacao = {descricao, valor, tipo}
 transacoes.push(novaTransacao)
+salvarTransacoes()
 
 form.reset()
 atualizarTabela()
@@ -66,5 +66,13 @@ function atualizarCards(){
 function removerTransacao(index){
 transacoes.splice(index, 1)
 atualizarTabela()
-atualizarCards()
+atualizarCards() 
+salvarTransacoes()
 }
+
+function salvarTransacoes(){
+  localStorage.setItem("transacoes", JSON.stringify(transacoes))
+}
+
+atualizarTabela()
+atualizarCards()
