@@ -6,52 +6,48 @@ const cardReceita = document.querySelector(".card .receita")
 const cardDespesa = document.querySelector(".card .despesa")
 let transacoes = JSON.parse(localStorage.getItem("transacoes")) || []
 
-
-form.addEventListener("submit", function (event){ // Escutar o clique no botão de enviar
-  event.preventDefault() 
+form.addEventListener("submit", function (event) { // Escutar o clique no botão de enviar
+  event.preventDefault()
 
   const descricao = document.getElementById("descricao").value
   const valor = Number(document.getElementById("valor").value)
   const tipo = document.getElementById("tipo").value
-  console.log(descricao, valor, tipo);
-  const novaTransacao = {descricao, valor, tipo}
-transacoes.push(novaTransacao)
-salvarTransacoes()
+  console.log(descricao, valor, tipo)
+  const novaTransacao = { descricao, valor, tipo }
+  transacoes.push(novaTransacao)
+  salvarTransacoes()
 
-form.reset()
-atualizarTabela()
-atualizarCards()
+  form.reset()
+  atualizarTabela()
+  atualizarCards()
 })
 
-
-
-function atualizarTabela(){
+function atualizarTabela() {
   tbody.innerHTML = ""
 
-  transacoes.forEach(function (transacao, index){
+  transacoes.forEach(function (transacao, index) {
     const sinal = transacao.tipo === "receita" ? "+" : "-"
     const classe = transacao.tipo === "receita" ? "receita" : "despesa"
 
     tbody.innerHTML += `<tr>
     <td>${transacao.descricao}</td>
     <td>${transacao.tipo}</td>
-    <td class = "${classe}">${sinal} R$ ${transacao.valor.toFixed(2)}</td>
+    <td class="${classe}">${sinal} R$ ${transacao.valor.toFixed(2)}</td>
     <td>
-     <button class = "btn-excluir" onclick="removerTransacao(${index})" >Excluir</button> 
+     <button class="btn-excluir" onclick="removerTransacao(${index})">Excluir</button> 
     </td>
     </tr>`
   })
 }
 
-
-function atualizarCards(){
+function atualizarCards() {
   let totalReceitas = 0
   let totalDespesas = 0
 
-  transacoes.forEach(function (transacao){
-    if(transacao.tipo === "receita"){
+  transacoes.forEach(function (transacao) {
+    if (transacao.tipo === "receita") {
       totalReceitas += transacao.valor
-    }else{
+    } else {
       totalDespesas += transacao.valor
     }
   })
@@ -63,14 +59,14 @@ function atualizarCards(){
   cardSaldo.textContent = `R$ ${saldo.toFixed(2)}`
 }
 
-function removerTransacao(index){
-transacoes.splice(index, 1)
-atualizarTabela()
-atualizarCards() 
-salvarTransacoes()
+function removerTransacao(index) {
+  transacoes.splice(index, 1)
+  atualizarTabela()
+  atualizarCards()
+  salvarTransacoes()
 }
 
-function salvarTransacoes(){
+function salvarTransacoes() {
   localStorage.setItem("transacoes", JSON.stringify(transacoes))
 }
 
