@@ -102,5 +102,17 @@ botoesFiltro.forEach(function (botao){
   })
 })
 
+const cards = document.querySelectorAll(".card")
+cards.forEach(function(card){
+  card.addEventListener("mousemove", function(event){
+    const rect = card.getBoundingClientRect()
+    const x = event.clientX - rect.left
+    const y = event.clientY - rect.top
+
+    card.style.setProperty("--x", `${x}px`)
+    card.style.setProperty("--y", `${y}px`)
+   })
+})
+
 atualizarTabela();
 atualizarCards();

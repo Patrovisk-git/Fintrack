@@ -43,10 +43,31 @@ header {
 }
 
 .card {
+  position: relative;
+  overflow: hidden;
   background-color: #0a0707;
   padding: 20px;
   border-radius: 8px;
   gap: 15px;
+}
+
+.card::before{
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    300px circle at var(--x, 50%) var(--y, 50%),
+    rgba(9, 37, 81, 0.40),
+    transparent 60%
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+
+}
+
+.card:hover::before{
+  opacity: 1;
 }
 
 h1 {
