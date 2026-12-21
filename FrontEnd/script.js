@@ -6,6 +6,9 @@ const cardReceita = document.querySelector(".card .receita");
 const cardDespesa = document.querySelector(".card .despesa");
 let transacoes = JSON.parse(localStorage.getItem("transacoes")) || [];
 
+const botoesFiltro = document.querySelectorAll(".btn-filtro")
+let filtroAtual = "todos"
+
 form.addEventListener("submit", function (event) {
   // Escutar o clique no botão de enviar
   event.preventDefault();
@@ -26,7 +29,13 @@ form.addEventListener("submit", function (event) {
 function atualizarTabela() {
   tbody.innerHTML = "";
 
-  transacoes.forEach(function (transacao, index) {
+  const transacoesFiltradas = transacoes.filter(function(transacao){
+    if(filtroAtual === "todos")return true
+    return transacao.tipo === filtroAtual
+  })
+
+  transacoesFiltradas.forEach(function (transacao) {
+    const indexOriginal = transacoes.indexOf(transacao)
     const sinal = transacao.tipo === "receita" ? "+" : "-";
     const classe = transacao.tipo === "receita" ? "receita" : "despesa";
 
@@ -35,7 +44,7 @@ function atualizarTabela() {
     <td>${transacao.tipo}</td>
     <td class="${classe}">${sinal} ${formatarMoeda(transacao.valor)}</td>
     <td>
-     <button class="btn-excluir" onclick="removerTransacao(${index})">Excluir</button> 
+     <button class="btn-excluir" onclick="removerTransacao(${indexOriginal})">Excluir</button> 
     </td>
     </tr>`;
   });
@@ -56,7 +65,7 @@ function atualizarCards() {
   const saldo = totalReceitas - totalDespesas;
 
   cardReceita.textContent = formatarMoeda(totalReceitas);
-  cardDespesa.textContent = formatarMoeda(totalDespesa);
+  cardDespesa.textContent = formatarMoeda(totalDespesas);
   cardSaldo.textContent = formatarMoeda(saldo);
 }
 
@@ -77,6 +86,21 @@ function formatarMoeda(valor) {
     currency: "BRL",
   });
 }
+
+botoesFiltro.forEach(function (botao){
+  botao.addEventListener("click", function(){
+    botoesFiltro.forEach(btn => btn.classList.remove("ativo"))
+    botao.classList.add("ativo")
+
+    filtroAtual = botao.dataset.filtro
+
+    if(document.startViewTransition){
+      document.startViewTransition(()=> atualizarTabela())
+    }else{
+      atualizarTabela()
+    }
+  })
+})
 
 atualizarTabela();
 atualizarCards();

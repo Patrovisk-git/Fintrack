@@ -136,3 +136,36 @@ th, td{
   color: white;
   padding: 6px 10px;
 }
+
+.filtros{
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.btn-filtro {
+  padding: 8px 16px;
+  border: 1px solid #444;
+  background: transparent;
+  color: #ccc;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.btn-filtro.ativo{
+  background: #3cba75;
+  border-color: #3cba75;
+  color: #fff;
+  font-weight: bold;
+}
+
+.btn-filtro.ativo[data-filtro="despesa"] {
+  background: #e74c3c;
+  border-color: #e74c3c;
+}
+
+.btn-filtro.ativo[data-filtro="todos"] {
+  background: #a0a0a0;
+  border-color: #a0a0a0;
+}
