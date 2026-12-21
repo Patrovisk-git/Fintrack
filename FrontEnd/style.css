@@ -14,6 +14,31 @@
   --danger: #e05252;
 }
 
+/* Animação de entrada das linhas da tabela */
+@keyframes entrarLinha {
+  from{
+    opacity: 0;
+    transform: translateY(8px);
+
+  }to{
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+}
+
+tbody tr {
+  animation: entrarLinha 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Feedback tátil nos botões*/
+button{
+  transition: transform 0.1s ease;
+}
+
+button:active{
+  transform: scale(0.80);
+}
 /* 3. Estilo geral da página */
 body {
   font-family:
@@ -25,6 +50,7 @@ body {
   line-height: 1.5;
   padding: 24px;
 }
+
 
 header,
 main {
@@ -171,7 +197,7 @@ th, td{
   color: #ccc;
   border-radius: 6px;
   cursor: pointer;
-  transition: background 0.2s, color 0.2s;
+  transition: background 0.2s, color 0.2s, transform 0.1s ease;
 }
 
 .btn-filtro.ativo{
