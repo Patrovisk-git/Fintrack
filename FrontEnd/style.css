@@ -31,6 +31,53 @@ tbody tr {
   animation: entrarLinha 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+/* responsividade */
+.tabela-container{
+  width: 100%;
+  overflow-x: auto;
+}
+
+@media (max-width: 768px) {
+  body {
+    padding: 16px;
+  }
+
+  main .cards {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .nova-transacao form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .nova-transacao .campo {
+    width: 100%;
+  }
+
+  .nova-transacao input,
+  .nova-transacao select,
+  .nova-transacao button {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .filtros {
+    flex-wrap: wrap;
+  }
+
+  .btn-filtro {
+    flex: 1;
+    text-align: center;
+  }
+
+  table {
+    min-width: 480px;
+  }
+}
 /* Feedback tátil nos botões*/
 button{
   transition: transform 0.1s ease;
